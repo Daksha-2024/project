@@ -1,0 +1,138 @@
+<p>vouchernumberlist works!</p>
+<mat-card>
+  <mat-card-content>
+    <!-- Filter Row -->
+    <div class="row g-1 align-items-end compact-filters">
+      <!-- Financial Year -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Financial Year</mat-label>
+          <mat-select [(ngModel)]="filters.financial_year_id">
+            <mat-option [value]="0">All</mat-option>
+            <mat-option *ngFor="let fy of financialYears" [value]="fy.financial_year_id">
+              {{ fy.year_label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Date From -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Date From</mat-label>
+          <input matInput [matDatepicker]="pickerFrom" [(ngModel)]="filters.date_from">
+          <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+          <mat-datepicker #pickerFrom></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <!-- Date To -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Date To</mat-label>
+          <input matInput [matDatepicker]="pickerTo" [(ngModel)]="filters.date_to">
+          <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+          <mat-datepicker #pickerTo></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <!-- Voucher Type -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Voucher Type</mat-label>
+          <mat-select [(ngModel)]="filters.voucher_type_id">
+            <mat-option [value]="0">All</mat-option>
+            <mat-option *ngFor="let vt of voucherTypes" [value]="vt.voucher_type_id">
+              {{ vt.voucher_type_name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Buttons 
+        <button mat-raised-button color="accent" (click)="createVoucherNumber()">Create</button>-->
+      <div class="col-auto button">
+        <button mat-raised-button color="primary" (click)="applyFilters()">Show</button>
+       
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <mat-progress-bar *ngIf="isLoading" mode="indeterminate" color="primary"></mat-progress-bar>
+
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 report matSort stickyHeader">
+
+        <!-- SL No Column -->
+        <ng-container matColumnDef="sl_no">
+          <th mat-header-cell *matHeaderCellDef> SL No </th>
+          <td mat-cell *matCellDef="let element"> {{element.sl_no}} </td>
+        </ng-container>
+        <!-- Period Type Column -->
+        <ng-container matColumnDef="period_type">
+          <th mat-header-cell *matHeaderCellDef> Period Type </th>
+          <td mat-cell *matCellDef="let element"> {{element.period_type}} </td>
+        </ng-container>
+       
+
+        <!-- Prefix Column -->
+        <ng-container matColumnDef="prefix">
+          <th mat-header-cell *matHeaderCellDef> Prefix </th>
+          <td mat-cell *matCellDef="let element"> {{element.prefix}} </td>
+        </ng-container>
+
+        <!-- Start Number Column -->
+        <ng-container matColumnDef="start_number">
+          <th mat-header-cell *matHeaderCellDef> Start Number </th>
+          <td mat-cell *matCellDef="let element"> {{element.start_number}} </td>
+        </ng-container>
+        <!-- Voucher Number Preview Column -->
+        <ng-container matColumnDef="voucher_number_preview">
+          <th mat-header-cell *matHeaderCellDef> Voucher Number Preview </th>
+          <td mat-cell *matCellDef="let element"> {{element.voucher_number_preview}} </td>
+        </ng-container>
+
+        <!-- Suffix Column -->
+        <ng-container matColumnDef="suffix">
+          <th mat-header-cell *matHeaderCellDef> Suffix </th>
+          <td mat-cell *matCellDef="let element"> {{element.suffix}} </td>
+        </ng-container>
+
+        <!-- Next Number Column -->
+        <ng-container matColumnDef="current_number">
+          <th mat-header-cell *matHeaderCellDef> Next Number </th>
+          <td mat-cell *matCellDef="let element"> {{element.current_number}} </td>
+        </ng-container>
+
+        <!-- Created Date Column -->
+        <ng-container matColumnDef="created_at">
+          <th mat-header-cell *matHeaderCellDef> Created Date </th>
+          <td mat-cell *matCellDef="let element"> {{element.created_at | date:'yyyy-MM-dd'}} </td>
+        </ng-container>
+
+        <!-- Actions Column (optional) -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <!-- Add edit/delete buttons if needed -->
+          </td>
+        </ng-container>
+
+        <!-- Header and Row Declarations -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- No Data Row -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            No voucher numbers found
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator [pageSize]="25" [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,31 @@
+
+
+.receipt-form {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  gap: 16px;
+
+  .full-width {
+    width: 100%;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  .file-upload {
+    margin-top: 8px;
+  }
+  // receiptsingle.component.scss
+.readonly-input {
+  color: rgba(0, 0, 0, 0.6);  // match disabled text color
+  pointer-events: auto;       // still allow copy
+  background-color: #f5f5f5;  // light grey background
+  border-radius: 4px;
+}
+
+}

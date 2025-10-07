@@ -1,0 +1,137 @@
+ <!-- <p>receiptsingle works!</p>
+<div class="receipt-form">
+  <form [formGroup]="receiptForm" (ngSubmit)="saveReceipt()">
+    
+    <div>
+      <label>Receipt Date</label>
+      <input type="date" formControlName="transaction_date" />
+    </div>
+
+    <div>
+      <label>Receipt No</label>
+       <input type="text" formControlName="voucher_number" readonly />
+
+    </div>
+
+    <div>
+      <label>Transaction Amount</label>
+      <input type="number" formControlName="transaction_amount" />
+    </div>
+
+    <div>
+      <label>Debit Ledger</label>
+      <select formControlName="dr_ledger_id">
+        <option *ngFor="let l of ledgers" [value]="l.ledger_id">
+          {{ l.ledger_name }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Credit Ledger</label>
+      <select formControlName="cr_ledger_id">
+        <option *ngFor="let l of ledgers" [value]="l.ledger_id">
+          {{ l.ledger_name }}
+        </option>
+      </select>
+    </div>
+
+
+    <div>
+      <label>Narration</label>
+      <textarea formControlName="narration"></textarea>
+    </div>
+
+    <div>
+      <label>Attachments</label>
+      <input type="file" (change)="onFileSelected($event)" multiple />
+      <ul>
+        <li *ngFor="let file of attachments">{{ file.file_name }}</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="receiptForm.invalid">Create</button>
+      <button type="button" (click)="closeForm()">Close</button>
+    </div>
+  </form>
+</div>  -->
+
+<div class="receipt-form mat-elevation-z4">
+  <form [formGroup]="receiptForm" (ngSubmit)="saveReceipt()">
+    
+    <!-- Receipt Date -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Receipt Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="transaction_date">
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <!-- Receipt Number -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Receipt No</mat-label>
+      <input matInput formControlName="voucher_number" readonly>
+    </mat-form-field>
+
+    <!-- <mat-form-field appearance="outline" class="full-width">
+  <mat-label>Receipt No</mat-label>
+  <input matInput formControlName="voucher_number">
+</mat-form-field> -->
+
+
+    <!-- Transaction Amount -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Transaction Amount</mat-label>
+      <input matInput type="number" formControlName="transaction_amount">
+    </mat-form-field>
+
+    <!-- Debit Ledger -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Debit Ledger</mat-label>
+      <mat-select formControlName="dr_ledger_id">
+        <mat-option *ngFor="let l of ledgers" [value]="l.ledger_id">
+          {{ l.ledger_name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Credit Ledger -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Credit Ledger</mat-label>
+      <mat-select formControlName="cr_ledger_id">
+        <mat-option *ngFor="let l of ledgers" [value]="l.ledger_id">
+          {{ l.ledger_name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Narration -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Narration</mat-label>
+      <textarea matInput formControlName="narration" rows="3"></textarea>
+    </mat-form-field>
+
+    <!-- Attachments -->
+    <div class="file-upload">
+      <label>Attachments</label>
+      <input type="file" (change)="onFileSelected($event)" multiple>
+      <mat-list>
+        <mat-list-item *ngFor="let file of attachments">
+          <mat-icon matListIcon>attach_file</mat-icon>
+          {{ file.file_name }}
+        </mat-list-item>
+      </mat-list>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="receiptForm.invalid">
+        Create
+      </button>
+      <button mat-stroked-button color="warn" type="button" (click)="closeForm()">
+        Close
+      </button>
+    </div>
+  </form>
+</div>

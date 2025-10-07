@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>Export / Print</h2>
+
+<mat-dialog-content>
+  <p>Actions based on current filters:</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="printDaybook()">Print</button>
+  <button mat-raised-button color="accent" (click)="exportExcel()">Excel</button>
+  <button mat-stroked-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

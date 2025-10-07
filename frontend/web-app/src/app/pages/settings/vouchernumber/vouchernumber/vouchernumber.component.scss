@@ -1,0 +1,22 @@
+.voucher-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.col-md-4 {
+  flex: 1 1 calc(33.33% - 1rem);
+}
+
+.col-md-6 {
+  flex: 1 1 calc(50% - 1rem);
+}
+
+.text-right {
+  text-align: right;
+}

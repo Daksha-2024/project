@@ -1,0 +1,184 @@
+<p>receiptlist works!</p>
+<mat-card>
+  <mat-card-content>
+    <!-- Filters -->
+    <div class="row g-1 align-items-end compact-filters">
+      <!-- Financial Year -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Financial Year</mat-label>
+          <mat-select [(ngModel)]="filters.financial_year_id" (selectionChange)="onFinancialYearChange($event.value)">
+            <mat-option [value]="0">All</mat-option>
+            <mat-option *ngFor="let fy of financialYears" [value]="fy.financial_year_id">
+              {{ fy.year_label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Date From -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Date From</mat-label>
+          <input matInput [matDatepicker]="pickerFrom" [(ngModel)]="filters.date_from">
+          <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+          <mat-datepicker #pickerFrom></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <!-- Date To -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Date To</mat-label>
+          <input matInput [matDatepicker]="pickerTo" [(ngModel)]="filters.date_to">
+          <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+          <mat-datepicker #pickerTo></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <!-- Search -->
+      <div class="col-auto">
+        <mat-form-field appearance="outline">
+          <mat-label>Search</mat-label>
+          <input matInput (keyup)="applySearch($event)" placeholder="Search...">
+        </mat-form-field>
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-auto button">
+        <button mat-raised-button color="primary" (click)="applyFilters()">Show</button>
+        <button mat-stroked-button color="warn" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <mat-progress-bar *ngIf="isLoading" mode="indeterminate" color="primary"></mat-progress-bar>
+
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 report stickyHeader">
+
+        <!-- Transaction Date -->
+        <!-- <ng-container matColumnDef="transaction_date">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header sticky>Date</th>
+          <td mat-cell *matCellDef="let row">
+            <span>{{ row.transaction_date | date:'dd-MMM-yyyy' }}</span>
+          </td>
+          <td mat-footer-cell *matFooterCellDef sticky>Total</td>
+        </ng-container> -->
+        <!-- Transaction Date Column -->
+<ng-container matColumnDef="transaction_date">
+  <th mat-header-cell *matHeaderCellDef mat-sort-header sticky>Date</th>
+  <td mat-cell *matCellDef="let row">
+    <a (click)="editTransaction(row)" class="link">
+      <span *ngIf="row.showDate">{{ row.transaction_date | date:'dd-MMM-yyyy' }}</span>
+    </a>
+  </td>
+  <td mat-footer-cell *matFooterCellDef sticky>Total</td>
+</ng-container>
+
+
+
+        <!-- Voucher Number -->
+        <ng-container matColumnDef="voucher_number">
+          <th mat-header-cell *matHeaderCellDef>Voucher Number</th>
+          <td mat-cell *matCellDef="let row">{{ row.voucher_number }}</td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container>
+
+        <!-- Ledger -->
+        <ng-container matColumnDef="ledger_name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Ledger</th>
+          <td mat-cell *matCellDef="let row">{{ row.ledger_name }}</td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container>
+
+        <!-- Narration -->
+        <ng-container matColumnDef="transaction_narration">
+          <th mat-header-cell *matHeaderCellDef>Narration</th>
+          <td mat-cell *matCellDef="let row">{{ row.transaction_narration }}</td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container>
+
+        <!-- Debit -->
+        <ng-container matColumnDef="debit_amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Debit</th>
+          <td mat-cell *matCellDef="let row" class="text-end">
+            {{ row.debit_amount | number:'1.2-2' }}
+          </td>
+          <td mat-footer-cell *matFooterCellDef>
+            {{ totalDebit | number:'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <!-- Credit -->
+        <ng-container matColumnDef="credit_amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Credit</th>
+          <td mat-cell *matCellDef="let row" class="text-end">
+            {{ row.credit_amount | number:'1.2-2' }}
+          </td>
+          <td mat-footer-cell *matFooterCellDef>
+            {{ totalCredit | number:'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <!-- Attachment -->
+        <!-- <ng-container matColumnDef="attachment">
+          <th mat-header-cell *matHeaderCellDef>Attachment</th>
+          <td mat-cell *matCellDef="let row">
+            <a *ngIf="row.attachment" [href]="row.attachment" target="_blank" matTooltip="Open attachment">
+              <mat-icon>attach_file</mat-icon>
+              View
+            </a>
+          </td>
+          <td mat-footer-cell *matFooterCellDef></td>
+        </ng-container> -->
+        <!-- Attachment -->
+<ng-container matColumnDef="attachment">
+  <th mat-header-cell *matHeaderCellDef>Attachment</th>
+  <!-- <td mat-cell *matCellDef="let row">
+    <ng-container *ngIf="row.attachments?.length">
+      <a *ngFor="let att of row.attachments" [href]="att.file_path" target="_blank" matTooltip="Open attachment" class="d-block">
+        <mat-icon>attach_file</mat-icon>
+        {{ att.file_name }}
+      </a>
+    </ng-container>
+  </td> -->
+  <!-- <td mat-cell *matCellDef="let row">
+  <ng-container *ngIf="row.attachments?.length">
+    <a *ngFor="let att of row.attachments" [href]="att.file_path" target="_blank" matTooltip="Open attachment" class="d-block">
+      <mat-icon>{{ att | attachmentIcon }}</mat-icon>
+    </a>
+  </ng-container>
+</td> -->
+<td mat-cell *matCellDef="let row">
+  <ng-container *ngIf="row.attachments?.length">
+    <a *ngFor="let att of row.attachments" [href]="att.file_path" target="_blank" matTooltip="Open attachment" class="d-block">
+      <mat-icon [style.color]="(att | attachmentIcon).color">{{ (att | attachmentIcon).icon }}</mat-icon>
+     <!--{{ att.file_name }}--> 
+    </a>
+  </ng-container>
+</td>
+
+
+  <td mat-footer-cell *matFooterCellDef></td>
+</ng-container>
+
+
+        <!-- Rows -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+
+        <!-- No Data -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            No Transaction found
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator [pageSize]="25" [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+  </mat-card-content>
+</mat-card>

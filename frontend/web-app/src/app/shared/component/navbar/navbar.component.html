@@ -1,0 +1,60 @@
+<!-- <mat-toolbar color="primary" class="navbar">
+
+  <div class="navbar-left">
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+    <span class="company-name">{{ companyName }}</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="navbar-right">
+    <button mat-icon-button>
+      <mat-icon>info</mat-icon>
+    </button>
+    <button mat-icon-button>
+      <mat-icon>notifications</mat-icon>
+    </button>
+    <button mat-icon-button class="profile-btn">
+      <img src="assets/profile-placeholder.png" alt="Profile" class="profile-img" />
+    </button>
+  </div>
+</mat-toolbar> -->
+
+
+<mat-toolbar color="primary" class="navbar">
+  <!-- Left side -->
+  <div class="navbar-left">
+    <!-- Hamburger only on mobile -->
+    <button
+      mat-icon-button
+      class="menu-btn"
+      aria-label="Toggle menu"
+      (click)="toggleSidebar()"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <img src="../../../../assets/logo.jpg" alt="Logo" class="logo" />
+    <span class="company-name">{{ companyName }}</span>
+  </div>
+
+  <!-- Spacer -->
+  <span class="spacer"></span>
+
+
+
+  <!-- Right side icons -->
+  <div class="navbar-right">
+    <button mat-icon-button aria-label="Info">
+      <mat-icon>info</mat-icon>
+    </button>
+    <button mat-icon-button aria-label="Notifications">
+      <mat-icon>notifications</mat-icon>
+    </button>
+ 
+    <button mat-icon-button class="profile-btn" aria-label="Profile">
+  <img src="../../../../assets/avatar-profile-icon-flat-style-female-user-profile-vector-illustration-isolated-background-women-profile-sign-business-concept_157943-38866.jpg" alt="Logo" class="profile-img" />
+</button>
+
+  </div>
+</mat-toolbar>
