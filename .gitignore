@@ -1,8 +1,34 @@
-# Node
-node_modules/
-npm-debug.log
-yarn-error.log
+# === Node / Express backend ===
+backend/node_modules/
+backend/dist/
+backend/.env
+backend/.DS_Store
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/logs/
+backend/tmp/
+backend/uploads/
+backend/package-lock.json
 
-# Angular
-dist/
-out-tsc/
+# === Angular frontend ===
+frontend/web-app/node_modules/
+frontend/web-app/dist/
+frontend/web-app/.angular/cache/
+frontend/web-app/.env
+frontend/web-app/.DS_Store
+frontend/web-app/package-lock.json
+
+# === System Files ===
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp
+*.swp
+
+# === Environment / Editor Files ===
+.env
+*.env.local
+.vscode/
+.idea/
