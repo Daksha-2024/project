@@ -19,6 +19,23 @@ frontend/web-app/.env
 frontend/web-app/.DS_Store
 frontend/web-app/package-lock.json
 
+
+# Angular cache
+frontend/web-app/.angular/cache/
+
+# Puppeteer local chromium
+backend/node_modules/puppeteer/.local-chromium/
+
+# Node modules
+**/node_modules/
+
+# Git and build junk
+dist/
+build/
+*.log
+*.zip
+*.tar
+
 # === System Files ===
 .DS_Store
 Thumbs.db
@@ -32,3 +49,18 @@ Thumbs.db
 *.env.local
 .vscode/
 .idea/
+
+
+# Node & Angular build stuff
+node_modules/
+.angular/
+dist/
+.env
+*.log
+
+# Puppeteer local chromium cache
+**/.local-chromium/
+
+# OS junk
+.DS_Store
+Thumbs.db
